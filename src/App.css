@@ -1,42 +1,189 @@
-#root {
-  max-width: 1280px;
+/* Container for the whole page */
+.app-container {
+  max-width: 800px;
   margin: 0 auto;
   padding: 2rem;
   text-align: center;
+  font-family: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
-}
-
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Button Styling */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #646cff;
+  color: white;
+  cursor: pointer;
+  transition: border-color 0.25s;
+  margin-bottom: 2rem;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+button:hover {
+  background-color: #535bf2;
 }
 
-.card {
-  padding: 2em;
+button:disabled {
+  background-color: #a5a9fa;
+  cursor: not-allowed;
 }
 
-.read-the-docs {
+/* --- Project Card Design --- */
+.project-card {
+  background: #ffffff;
+  /* Dark mode support: remove valid lines if not needed */
+  /* background: #242424; color: white; */ 
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  border: 1px solid #e0e0e0;
+  transition: transform 0.2s;
+  color: #333;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Header: Status and ID */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.project-id {
+  font-size: 0.85rem;
   color: #888;
+  font-weight: bold;
+}
+
+/* Status Badge */
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.status-badge.active {
+  background-color: #e6fcf5;
+  color: #0ca678;
+}
+
+/* Typography */
+.project-card h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.5rem;
+  color: #1a1a1a;
+}
+
+.description {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+/* Tags */
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.tag {
+  background-color: #f1f3f5;
+  color: #495057;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* Footer */
+.card-footer {
+  border-top: 1px solid #eee;
+  padding-top: 1rem;
+  font-size: 0.85rem;
+  color: #adb5bd;
+}
+
+/* Utility Text */
+.status-text { color: #666; }
+.error-text { color: #e03131; font-weight: bold; }
+
+/* --- Skeleton Loader Animation --- */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+/* Skeleton Card Structure */
+.skeleton-card {
+  background: white;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e0e0e0;
+  text-align: left;
+}
+
+/* Specific Shapes */
+.skeleton-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.skeleton-badge {
+  width: 80px;
+  height: 24px;
+  border-radius: 20px;
+}
+
+.skeleton-id {
+  width: 50px;
+  height: 20px;
+}
+
+.skeleton-title {
+  width: 70%;
+  height: 32px;
+  margin-bottom: 1rem;
+}
+
+.skeleton-text {
+  width: 100%;
+  height: 16px;
+  margin-bottom: 8px;
+}
+
+.skeleton-text.short {
+  width: 60%;
+}
+
+.skeleton-tags {
+  display: flex;
+  gap: 8px;
+  margin-top: 1.5rem;
+}
+
+.skeleton-tag {
+  width: 60px;
+  height: 24px;
+  border-radius: 6px;
 }
