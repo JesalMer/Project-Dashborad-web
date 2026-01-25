@@ -6,12 +6,17 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
+  // Access the environment variable
+  const API_BASE = import.meta.env.VITE_API_BASE_URL;
+
   // Function to fetch data
   const fetchProjectDetails = async () => {
     setLoading(true);
     setError(null);
     try {
-      const response = await fetch('http://localhost:3000/api/project-details');
+      // UPDATED: Using the environment variable here
+      const response = await fetch(`${API_BASE}/api/project-details`);
+      
       if (!response.ok) {
         throw new Error(`HTTP error! status: ${response.status}`);
       }
